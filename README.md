@@ -20,7 +20,11 @@ and measured architecture work.
 
 ## Browser demo
 
-[Run Chip City locally](demo/chip-city/README.md) for the live, offline-capable RTL demo and design-review walkthrough.
+[**Launch the live browser demo**](https://vaughaningram.github.io/graphics-accelerator/)
+
+Render and rotate a city in your browser using the simulated SystemVerilog pipeline. No installation required.
+
+[Run locally](demo/chip-city/README.md) · [Watch the recorded RTL showcase](docs/media/rtl_demo_reel.mp4)
 
 ## Project scope
 
