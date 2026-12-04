@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chip City · SystemVerilog Graphics Pipeline</title>
+<meta name="description" content="A Tufts senior capstone: a fixed-function graphics pipeline in SystemVerilog, running live in the browser.">
+<meta property="og:title" content="Chip City | A SystemVerilog Graphics Pipeline">
+<meta property="og:description" content="A tiny city rendered live in your browser by a SystemVerilog graphics pipeline. A Tufts Senior Design project.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f4f3ed">
+<link rel="icon" href="./chip.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./lab.css">
+</head>
+<body>
+<header class="bar"><div class="wrap mast"><a class="wordmark" href="./">Graphics Pipeline</a><span class="course">Tufts ECE Senior Design</span><a class="source" href="https://github.com/vaughaningram/graphics-accelerator/tree/88702978b57fc8ee9907e255e7a75094461a880e" target="_blank" rel="noopener noreferrer">Source on GitHub</a></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="hero">
+  <h1 id="hero">Chip City</h1>
+  <p>A tiny city rendered live in your browser by a SystemVerilog graphics pipeline.</p>
+</section>
+<section class="lab" aria-label="Live simulation">
+  <div class="instrument">
+    <div class="screen-head"><span>FRAMEBUFFER <span class="resolution">/ 64 × 64</span></span><span id="state" role="status">Loading simulator</span></div>
+    <div class="screen"><canvas id="screen" width="64" height="64" aria-label="64 by 64 framebuffer displaying pixels accepted from the RTL"></canvas><p class="overlay" id="error" hidden></p></div>
+    <div class="meters" aria-label="Simulation counters">
+      <div><b id="cycle">0</b><span>Cycles</span></div><div><b id="submitted">0</b><span>Triangles in</span></div>
+      <div><b id="pixels">0</b><span>Pixel writes</span></div><div><b id="rejected">0</b><span>Depth rejects</span></div>
+    </div>
+    <div class="orbit-controls" id="orbit-controls" aria-label="City camera">
+      <span>City camera</span>
+      <div class="pose-controls"><button id="city-left" aria-label="Rotate city left">Left</button><button id="city-right" aria-label="Rotate city right">Right</button><button id="auto-rotate" aria-pressed="false" disabled>Auto-rotate</button></div>
+    </div>
+  </div>
+  <div class="controls">
+    <div class="section-head"><h2>Controls</h2></div>
+    <div class="presets" aria-label="Scene presets"><button data-mode="city" aria-pressed="true">Chip City</button><button data-mode="mesh" aria-pressed="false">Torus mesh</button><button data-mode="overlap" aria-pressed="false">Depth test</button><button data-mode="reverse" aria-pressed="false">Reverse test</button><button data-mode="single" aria-pressed="false">Single triangle</button></div>
+    <p class="note" id="preset-note"></p>
+    <div id="city-controls">
+      <div class="city-options"><label class="checkbox"><input type="checkbox" id="depth-view"> Show RTL depth</label><label class="checkbox"><input type="checkbox" id="city-near" checked> Near first</label></div>
+    </div>
+    <div id="mesh-controls" hidden>
+      <div class="pose-row"><span>Rotate mesh</span><div class="pose-controls"><button id="view-prev" aria-label="Previous view">Left</button><output id="pose" aria-label="View number">1 / 4</output><button id="view-next" aria-label="Next view">Right</button></div></div>
+      <label class="checkbox"><input type="checkbox" id="near-first"> Submit nearer triangles first</label>
+    </div>
+    <div id="triangle-controls" hidden>
+      <div class="tri-tabs" aria-label="Edit triangle"><button data-tri="0" aria-pressed="true">Triangle A</button><button data-tri="1" aria-pressed="false">Triangle B</button></div>
+      <div class="editor" id="editor"></div>
+      <p class="note">Screen-space XY in Q12.4. Smaller depth is nearer. Changing a vertex resets the frame.</p>
+    </div>
+    <div class="transport"><button class="primary" id="run" disabled>Run</button><button id="step" disabled>Step 1 cycle</button><button id="reset" disabled>Reset</button><button id="slow" aria-pressed="false">0.1× speed</button></div>
+    <label class="checkbox"><input type="checkbox" id="stall"> Hold pixel ready low</label>
+    <details class="signals"><summary>Clock signals</summary><dl><div><dt>triangle_valid / ready</dt><dd id="ti">– / –</dd></div><div><dt>pixel_valid / ready</dt><dd id="po">– / –</dd></div><div><dt>Last pixel</dt><dd id="last">—</dd></div></dl></details>
+  </div>
+</section>
+<section class="architecture" aria-labelledby="arch"><div class="section-head"><h2 id="arch">Pipeline</h2><span class="mono">Last clock edge</span></div><ol>
+  <li data-stage="setup"><span class="stage-label">Idle</span><h3>Triangle setup</h3><p>Builds the edge equations and bounds.</p></li>
+  <li data-stage="raster"><span class="stage-label">Idle</span><h3>Rasterizer</h3><p>Tests which pixel centers the triangle covers.</p></li>
+  <li data-stage="interpolate"><span class="stage-label">Idle</span><h3>Interpolation</h3><p>Computes each fragment's color and depth.</p></li>
+  <li data-stage="depth"><span class="stage-label">Idle</span><h3>Depth test</h3><p>Compares each fragment with the stored depth and rejects hidden pixels.</p></li>
+</ol></section>
+<details class="footnote"><summary>How this demo works</summary>
+  <p>JavaScript projects the scene and feeds screen-space triangles to the simulator. The SystemVerilog RTL, compiled to WebAssembly, handles triangle setup, coverage, interpolation, and depth. The page displays accepted pixels. No frames are prerecorded.</p>
+  <p>Counters come from the RTL handshakes and depth-test decisions. Cycles are simulated clock steps, not elapsed time. This demo runs in simulation, not on an FPGA.</p>
+</details>
+<footer class="credits"><div><strong>Tufts University Senior Design</strong></div><span>Technical guidance from AMD engineers</span></footer>
+</main>
+<noscript><p class="noscript">Enable JavaScript to run the live SystemVerilog simulator.</p></noscript>
+<script type="module" src="./lab.mjs"></script>
+</body>
+</html>

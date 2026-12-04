@@ -1,0 +1,42 @@
+{
+  "initial": {
+    "sent": 254,
+    "writes": 1624,
+    "rejects": 3308,
+    "cycles": 26055,
+    "color": "42bab727a984596e",
+    "depth": "d3571afa6925a98d",
+    "canvas": "8711061906888ad2",
+    "waited": 0
+  },
+  "reverse": {
+    "sent": 254,
+    "writes": 3992,
+    "rejects": 940,
+    "cycles": 26058,
+    "color": "42bab727a984596e",
+    "depth": "d3571afa6925a98d",
+    "canvas": "8711061906888ad2",
+    "waited": 0
+  },
+  "stalled": {
+    "sent": 254,
+    "writes": 1624,
+    "rejects": 3308,
+    "cycles": 27020,
+    "color": "42bab727a984596e",
+    "depth": "d3571afa6925a98d",
+    "canvas": "8711061906888ad2",
+    "waited": 1932
+  },
+  "rotated": {
+    "sent": 254,
+    "writes": 1616,
+    "rejects": 3120,
+    "cycles": 22678,
+    "color": "3b6ddff81f588656",
+    "depth": "fe9a03cd2f3c75b7",
+    "canvas": "ca604d7ffbbb9d09",
+    "waited": 0
+  }
+}

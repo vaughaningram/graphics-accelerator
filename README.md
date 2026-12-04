@@ -18,6 +18,10 @@ and measured architecture work.
 > Broader self-checking verification and performance characterization remain
 > in progress.
 
+## Browser demo
+
+[Run Chip City locally](demo/chip-city/README.md) for the live, offline-capable RTL demo and design-review walkthrough.
+
 ## Project scope
 
 | Area | Design direction |
