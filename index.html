@@ -8,12 +8,19 @@
 <meta property="og:title" content="Chip City | A SystemVerilog Graphics Pipeline">
 <meta property="og:description" content="A tiny city rendered live in your browser by a SystemVerilog graphics pipeline. A Tufts Senior Design project.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://vaughaningram.github.io/graphics-accelerator/">
+<meta property="og:image" content="https://vaughaningram.github.io/graphics-accelerator/chip-city-social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The neon Chip City skyline, captured from the SystemVerilog framebuffer.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://vaughaningram.github.io/graphics-accelerator/">
 <meta name="theme-color" content="#f4f3ed">
 <link rel="icon" href="./chip.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./lab.css">
 </head>
 <body>
-<header class="bar"><div class="wrap mast"><a class="wordmark" href="./">Graphics Pipeline</a><span class="course">Tufts ECE Senior Design</span><a class="source" href="https://github.com/vaughaningram/graphics-accelerator/tree/88702978b57fc8ee9907e255e7a75094461a880e" target="_blank" rel="noopener noreferrer">Source on GitHub</a></div></header>
+<header class="bar"><div class="wrap mast"><a class="wordmark" href="./">Graphics Pipeline</a><span class="course">Tufts ECE Senior Design</span><a class="source" href="https://github.com/vaughaningram/graphics-accelerator" target="_blank" rel="noopener noreferrer">Source on GitHub</a></div></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="hero">
   <h1 id="hero">Chip City</h1>
@@ -63,7 +70,7 @@
   <p>JavaScript projects the scene and feeds screen-space triangles to the simulator. The SystemVerilog RTL, compiled to WebAssembly, handles triangle setup, coverage, interpolation, and depth. The page displays accepted pixels. No frames are prerecorded.</p>
   <p>Counters come from the RTL handshakes and depth-test decisions. Cycles are simulated clock steps, not elapsed time. This demo runs in simulation, not on an FPGA.</p>
 </details>
-<footer class="credits"><div><strong>Tufts University Senior Design</strong></div><span>Technical guidance from AMD engineers</span></footer>
+<footer class="credits"><div><strong>Tufts University Senior Design</strong><br>Vaughan Ingram, Daniel Jarka, and Romil Shah</div><span>Technical guidance from AMD engineers</span></footer>
 </main>
 <noscript><p class="noscript">Enable JavaScript to run the live SystemVerilog simulator.</p></noscript>
 <script type="module" src="./lab.mjs"></script>
